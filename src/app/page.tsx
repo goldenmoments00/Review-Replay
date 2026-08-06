@@ -1,21 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { SettingsDialog } from "@/components/settings-dialog";
-import { useSettings } from "@/contexts/settings-context";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 
 export default function Home() {
-  const { settings, isLoaded } = useSettings();
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleLogin = () => {
-    if (!settings.googleClientId || !settings.googleClientSecret) {
-      toast.error("Please enter your Google OAuth credentials first.");
-      document.getElementById("settings-trigger")?.click();
+    const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+    if (!clientId) {
+      toast.error("Google Client ID is not configured in Vercel Environment Variables.");
       return;
     }
     
@@ -25,22 +27,18 @@ export default function Home() {
     const redirectUri = typeof window !== "undefined" ? `${window.location.origin}/auth/callback` : "";
     const scope = encodeURIComponent("https://www.googleapis.com/auth/business.manage profile email");
     
-    const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${settings.googleClientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${scope}&access_type=offline&prompt=consent`;
+    const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${scope}&access_type=offline&prompt=consent`;
     
     window.location.href = authUrl;
   };
 
-  if (!isLoaded) return null;
+  if (!isMounted) return null;
 
   return (
     <main className="flex-1 flex flex-col items-center justify-center p-4 min-h-screen bg-background text-foreground relative overflow-hidden">
       {/* Background glowing effects */}
       <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="absolute top-4 right-4 z-10">
-        <SettingsDialog />
-      </div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}

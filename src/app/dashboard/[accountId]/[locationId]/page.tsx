@@ -12,7 +12,6 @@ import { Badge } from "@/components/ui/badge";
 import { Loader2, Star, Search, RefreshCw, Send, Copy, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
-import { useSettings } from "@/contexts/settings-context";
 
 interface Reviewer {
   displayName: string;
@@ -47,7 +46,6 @@ export default function ReviewsPage({ params }: { params: Promise<{ accountId: s
   const router = useRouter();
   const searchParams = useSearchParams();
   const businessName = searchParams.get("title") || "Our Business";
-  const { settings } = useSettings();
   
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
@@ -96,11 +94,6 @@ export default function ReviewsPage({ params }: { params: Promise<{ accountId: s
   }, [accountId, locationId]);
 
   const generateReply = async (review: Review) => {
-    if (!settings.nvidiaApiKey) {
-      toast.error("Please set your NVIDIA API key in settings.");
-      return;
-    }
-    
     setIsGenerating(true);
     setActiveReplyId(review.reviewId);
     
@@ -113,8 +106,7 @@ export default function ReviewsPage({ params }: { params: Promise<{ accountId: s
           reviewerName: review.reviewer.displayName,
           reviewText: review.comment || "No comment provided.",
           rating: parseRating(review.starRating),
-          reviewStyle: replyStyle,
-          apiKey: settings.nvidiaApiKey
+          reviewStyle: replyStyle
         }),
       });
 

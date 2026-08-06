@@ -2,10 +2,17 @@ import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
   try {
-    const { code, clientId, clientSecret, redirectUri } = await req.json();
+    const { code, redirectUri } = await req.json();
+    const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+    const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
-    if (!code || !clientId || !clientSecret || !redirectUri) {
-      return NextResponse.json({ error: "Missing required parameters" }, { status: 400 });
+    if (!code || !redirectUri) {
+      return NextResponse.json({ error: "Missing code or redirectUri" }, { status: 400 });
+    }
+
+    if (!clientId || !clientSecret) {
+      console.error("Missing Google OAuth environment variables.");
+      return NextResponse.json({ error: "Server configuration error" }, { status: 500 });
     }
 
     const response = await fetch("https://oauth2.googleapis.com/token", {

@@ -2,19 +2,15 @@
 
 import { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useSettings } from "@/contexts/settings-context";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 
 function CallbackContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { settings, isLoaded } = useSettings();
   const [status, setStatus] = useState("Authenticating...");
 
   useEffect(() => {
-    if (!isLoaded) return;
-
     const code = searchParams.get("code");
     const error = searchParams.get("error");
 
@@ -46,8 +42,6 @@ function CallbackContent() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             code,
-            clientId: settings.googleClientId,
-            clientSecret: settings.googleClientSecret,
             redirectUri,
           }),
         });

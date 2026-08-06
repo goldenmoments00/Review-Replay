@@ -2,10 +2,11 @@ import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
   try {
-    const { businessName = "", reviewerName, reviewText, rating, reviewStyle, apiKey } = await req.json();
+    const { businessName = "", reviewerName, reviewText, rating, reviewStyle } = await req.json();
+    const apiKey = process.env.NVIDIA_API_KEY;
 
     if (!apiKey) {
-      return NextResponse.json({ error: "NVIDIA API key is required" }, { status: 400 });
+      return NextResponse.json({ error: "NVIDIA API key is missing on the server" }, { status: 500 });
     }
 
     if (!reviewText || !rating || !reviewStyle) {
