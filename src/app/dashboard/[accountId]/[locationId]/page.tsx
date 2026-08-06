@@ -189,7 +189,8 @@ export default function ReviewsPage({ params }: { params: Promise<{ accountId: s
             <Button variant="link" className="text-muted-foreground pl-0 mb-2" onClick={() => router.push("/dashboard")}>
               &larr; Back to Profiles
             </Button>
-            <h1 className="text-3xl font-bold text-foreground tracking-tight">Review Manager</h1>
+            <h1 className="text-3xl font-bold text-foreground tracking-tight">{businessName}</h1>
+            <p className="text-muted-foreground mt-1">Review Manager</p>
           </div>
           <div className="flex gap-6 text-center">
             <div>
