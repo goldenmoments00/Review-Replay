@@ -40,9 +40,9 @@ export function SettingsDialog() {
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       {/* @ts-expect-error - asChild type issue with React 19 */}
       <DialogTrigger asChild>
-        <Button variant="outline" size="icon" className="rounded-full">
-          <SettingsIcon className="w-5 h-5" />
-          <span className="sr-only">Settings</span>
+        <Button id="settings-trigger" variant="outline" className="rounded-full shadow-md font-semibold bg-background border-primary/20 hover:bg-primary/5">
+          <SettingsIcon className="w-4 h-4 mr-2 text-primary" />
+          API Keys / Settings
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">

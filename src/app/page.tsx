@@ -14,7 +14,8 @@ export default function Home() {
 
   const handleLogin = () => {
     if (!settings.googleClientId || !settings.googleClientSecret) {
-      toast.error("Please configure Google OAuth credentials in settings first.");
+      toast.error("Please enter your Google OAuth credentials first.");
+      document.getElementById("settings-trigger")?.click();
       return;
     }
     
