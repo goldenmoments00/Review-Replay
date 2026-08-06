@@ -26,12 +26,6 @@ function CallbackContent() {
       return;
     }
 
-    if (!settings.googleClientId || !settings.googleClientSecret) {
-      toast.error("Missing Google API credentials");
-      router.push("/");
-      return;
-    }
-
     const exchangeToken = async () => {
       try {
         setStatus("Exchanging token...");
@@ -67,7 +61,7 @@ function CallbackContent() {
     };
 
     exchangeToken();
-  }, [isLoaded, searchParams, settings, router]);
+  }, [searchParams, router]);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-background text-foreground">
